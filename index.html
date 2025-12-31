@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anupama Chaudhary | English Faculty & Corporate Trainer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0f1c3f',      /* Deep Navy */
+                            cream: '#f9f7f2',     /* Off-White/Cream */
+                            gold: '#c5a059',      /* Muted Gold */
+                            goldHover: '#b08d4b',
+                            teal: '#1f6e74',      /* Teal Accent */
+                            textMain: '#333333',
+                            textLight: '#555555'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'pattern': "url('https://www.transparenttextures.com/patterns/cubes.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        body {
+            background-color: #f9f7f2;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .gold-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .gold-underline::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            bottom: -8px;
+            left: 0;
+            background-color: #c5a059;
+            transition: width 0.3s ease;
+        }
+        .gold-underline:hover::after {
+            width: 100%;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(15, 28, 63, 0.1);
+            border-color: #c5a059;
+        }
+
+        /* Smooth reveal animation classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Effect Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+            color: #c5a059;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Timeline vertical line */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: #e5e7eb;
+            top: 0;
+            bottom: 0;
+            left: 20px; /* Mobile alignment */
+            margin-left: -1px;
+        }
+        @media (min-width: 768px) {
+            .timeline-container::before {
+                left: 50%;
+            }
+        }
+
+        /* FAQ Accordion Transitions */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: sweep .3s ease-in-out;
+        }
+        @keyframes sweep {
+            0%    {opacity: 0; transform: translateY(-10px)}
+            100%  {opacity: 1; transform: translateY(0)}
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-brand-navy text-white fixed w-full z-50 shadow-lg bg-opacity-95 backdrop-blur-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl font-bold tracking-wide text-brand-cream hover:text-brand-gold transition-colors flex items-center gap-2">
+                <span class="bg-brand-gold text-brand-navy w-8 h-8 flex items-center justify-center rounded-sm text-lg font-serif">A</span>
+                Anupama C<span class="text-brand-gold">.</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="hover:text-brand-gold transition-colors text-xs uppercase tracking-widest font-bold">Journey</a>
+                <a href="#services" class="hover:text-brand-gold transition-colors text-xs uppercase tracking-widest font-bold">Expertise</a>
+                <a href="#testimonials" class="hover:text-brand-gold transition-colors text-xs uppercase tracking-widest font-bold">Testimonials</a>
+                <a href="#portfolio" class="hover:text-brand-gold transition-colors text-xs uppercase tracking-widest font-bold">Portfolio</a>
+                <a href="#contact" class="bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-bold py-2 px-6 rounded-sm transition-colors text-xs uppercase tracking-widest shadow-md">Hire Me</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-navy border-t border-gray-700 absolute w-full">
+            <a href="#about" class="block py-4 px-6 hover:bg-gray-800 border-b border-gray-800">Journey</a>
+            <a href="#services" class="block py-4 px-6 hover:bg-gray-800 border-b border-gray-800">Expertise</a>
+            <a href="#testimonials" class="block py-4 px-6 hover:bg-gray-800 border-b border-gray-800">Testimonials</a>
+            <a href="#contact" class="block py-4 px-6 text-brand-gold font-bold">Hire Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-brand-navy h-screen flex items-center justify-center overflow-hidden">
+        <!-- Abstract Background Overlay -->
+        <div class="absolute inset-0 opacity-20" style="background-image: url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center;"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/90 to-brand-navy/60"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center pt-20">
+            <div class="text-center md:text-left reveal active">
+                <div class="inline-block border border-brand-gold/30 rounded-full px-4 py-1 mb-6 bg-brand-gold/10 backdrop-blur-sm">
+                    <p class="text-brand-gold font-bold tracking-[0.15em] uppercase text-xs">UGC-NET Qualified • Ex-IBM • M.A. English</p>
+                </div>
+                <h1 class="font-serif text-4xl md:text-6xl text-brand-cream leading-tight mb-6">
+                    I am a <span class="text-brand-gold italic" id="typing-text"></span><span class="typing-cursor"></span><br>
+                    Bridging Logic & Literature.
+                </h1>
+                <p class="text-gray-300 text-lg mb-8 max-w-lg mx-auto md:mx-0 font-light leading-relaxed">
+                    Transforming communication through data-driven strategies and academic rigour. From statistical analysis at IBM to mastering English Literature.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#services" class="group bg-brand-gold text-brand-navy hover:bg-white font-bold py-4 px-8 rounded-sm transition-all duration-300 shadow-[0_0_20px_rgba(197,160,89,0.3)] text-center flex items-center justify-center gap-2">
+                        <span>Explore Courses</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#contact" class="border border-brand-cream text-brand-cream hover:bg-brand-cream hover:text-brand-navy font-bold py-4 px-8 rounded-sm transition-all duration-300 text-center">
+                        Hire for Training
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Image / Illustration -->
+            <div class="hidden md:block relative reveal active delay-200">
+                <div class="relative w-96 h-[500px] mx-auto">
+                    <!-- Decorative elements -->
+                    <div class="absolute -top-6 -right-6 w-full h-full border-2 border-brand-gold/50 z-0 rounded-sm"></div>
+                    <div class="absolute -bottom-6 -left-6 w-full h-full bg-brand-teal/20 z-0 rounded-sm"></div>
+                    <!-- Image -->
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Professional Portrait of Anupama Chaudhary" 
+                         class="relative w-full h-full object-cover z-10 shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 rounded-sm">
+                         
+                    <!-- Floating Badge -->
+                    <div class="absolute bottom-8 right-[-20px] bg-white p-4 shadow-xl z-20 rounded-sm border-l-4 border-brand-gold animate-bounce" style="animation-duration: 3s;">
+                        <p class="text-brand-navy font-bold text-lg">4+ Years</p>
+                        <p class="text-gray-500 text-xs uppercase tracking-wide">Combined Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Counter Section -->
+    <section class="bg-brand-navy border-b border-brand-gold/20 py-10 relative z-20 -mt-1">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/10">
+                <div class="reveal">
+                    <h3 class="text-3xl md:text-4xl font-serif text-brand-gold font-bold mb-1"><span class="counter" data-target="500">0</span>+</h3>
+                    <p class="text-gray-400 text-xs uppercase tracking-widest">Students Mentored</p>
+                </div>
+                <div class="reveal delay-100">
+                    <h3 class="text-3xl md:text-4xl font-serif text-brand-gold font-bold mb-1"><span class="counter" data-target="50">0</span>+</h3>
+                    <p class="text-gray-400 text-xs uppercase tracking-widest">Corporate Workshops</p>
+                </div>
+                <div class="reveal delay-200">
+                    <h3 class="text-3xl md:text-4xl font-serif text-brand-gold font-bold mb-1"><span class="counter" data-target="15">0</span>+</h3>
+                    <p class="text-gray-400 text-xs uppercase tracking-widest">Research Papers</p>
+                </div>
+                <div class="reveal delay-300">
+                    <h3 class="text-3xl md:text-4xl font-serif text-brand-gold font-bold mb-1">98%</h3>
+                    <p class="text-gray-400 text-xs uppercase tracking-widest">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with Timeline -->
+    <section id="about" class="py-24 bg-brand-cream relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold/5 rounded-bl-full pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-bold uppercase tracking-widest text-xs">My Path</span>
+                <h2 class="font-serif text-4xl text-brand-navy mt-2 mb-4">The Journey from Data to Discourse</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-6">
+                    A unique career trajectory blending the precision of Statistics with the nuance of English Literature.
+                </p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative timeline-container max-w-4xl mx-auto">
+                <!-- Item 1 -->
+                <div class="mb-12 flex justify-between items-center w-full right-timeline reveal">
+                    <div class="order-1 w-1/12 md:w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-brand-navy shadow-xl w-10 h-10 rounded-full border-4 border-brand-gold">
+                        <h1 class="mx-auto font-semibold text-lg text-white">1</h1>
+                    </div>
+                    <div class="order-1 bg-white rounded-sm shadow-md w-10/12 md:w-5/12 px-6 py-6 border-l-4 border-brand-navy card-hover">
+                        <span class="text-brand-gold font-bold text-xs uppercase">The Foundation</span>
+                        <h3 class="font-bold text-brand-navy text-xl mt-1">B.Sc. in Statistics</h3>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">Developed a strong analytical mindset. Mastered data interpretation, logical reasoning, and pattern recognition.</p>
+                        <span class="text-xs text-gray-400 mt-3 block"><i class="far fa-calendar-alt mr-1"></i> 2018</span>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="mb-12 flex justify-between flex-row-reverse items-center w-full left-timeline reveal delay-100">
+                    <div class="order-1 w-1/12 md:w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-brand-navy shadow-xl w-10 h-10 rounded-full border-4 border-brand-gold">
+                        <h1 class="mx-auto font-semibold text-lg text-white">2</h1>
+                    </div>
+                    <div class="order-1 bg-white rounded-sm shadow-md w-10/12 md:w-5/12 px-6 py-6 border-r-4 border-brand-navy md:text-right card-hover">
+                        <span class="text-brand-gold font-bold text-xs uppercase">Corporate Experience</span>
+                        <h3 class="font-bold text-brand-navy text-xl mt-1">Quality Analyst at IBM</h3>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">Worked in a high-pressure corporate environment. Honed skills in process efficiency, team communication, and technical documentation.</p>
+                        <span class="text-xs text-gray-400 mt-3 block"><i class="far fa-calendar-alt mr-1"></i> 2019 - 2021</span>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="mb-12 flex justify-between items-center w-full right-timeline reveal delay-200">
+                    <div class="order-1 w-1/12 md:w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-brand-navy shadow-xl w-10 h-10 rounded-full border-4 border-brand-gold">
+                        <h1 class="mx-auto font-semibold text-lg text-white">3</h1>
+                    </div>
+                    <div class="order-1 bg-white rounded-sm shadow-md w-10/12 md:w-5/12 px-6 py-6 border-l-4 border-brand-navy card-hover">
+                        <span class="text-brand-gold font-bold text-xs uppercase">The Pivot</span>
+                        <h3 class="font-bold text-brand-navy text-xl mt-1">M.A. in English Literature</h3>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">Followed a passion for language. Deep dove into British Literature, Linguistics, and Critical Theory.</p>
+                        <span class="text-xs text-gray-400 mt-3 block"><i class="far fa-calendar-alt mr-1"></i> 2021 - 2023</span>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline reveal delay-300">
+                    <div class="order-1 w-1/12 md:w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-brand-gold shadow-xl w-10 h-10 rounded-full border-4 border-brand-navy animate-pulse">
+                        <h1 class="mx-auto font-bold text-lg text-brand-navy"><i class="fas fa-star"></i></h1>
+                    </div>
+                    <div class="order-1 bg-brand-navy text-white rounded-sm shadow-md w-10/12 md:w-5/12 px-6 py-6 md:text-right card-hover transform scale-105">
+                        <span class="text-brand-gold font-bold text-xs uppercase">Current Era</span>
+                        <h3 class="font-bold text-white text-xl mt-1">UGC-NET Qualified & Faculty</h3>
+                        <p class="text-sm text-gray-300 mt-2 leading-relaxed">Cleared UGC-NET consecutively (Dec '23 & June '24). Now mentoring students and training corporate teams.</p>
+                        <span class="text-xs text-gray-400 mt-3 block"><i class="far fa-calendar-alt mr-1"></i> Present</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Service Suite -->
+    <section id="services" class="py-24 bg-white bg-pattern">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div>
+                    <span class="text-brand-gold font-bold uppercase tracking-widest text-xs">Expertise</span>
+                    <h2 class="font-serif text-4xl text-brand-navy mt-2">The Service Suite</h2>
+                    <div class="w-16 h-1 bg-brand-gold mt-4"></div>
+                </div>
+                <div class="max-w-md mt-6 md:mt-0 text-gray-600 text-sm">
+                    Comprehensive training and content solutions designed to meet the rigorous standards of both academia and the corporate world.
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="card-hover bg-white p-8 border border-gray-100 shadow-lg rounded-sm relative group reveal">
+                    <div class="w-14 h-14 bg-brand-navy/5 text-brand-navy rounded-full flex items-center justify-center mb-6 text-2xl group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-brand-navy mb-2">UGC-NET English Coaching</h3>
+                    <p class="text-gray-500 mb-6 text-sm leading-relaxed min-h-[60px]">
+                        Targeted mentorship for NTA UGC-NET aspirants, focusing on smart study techniques and critical analysis.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-brand-gold mt-1 mr-2"></i> Paper 1 & Paper 2 Coverage
+                        </li>
+                        <li class="flex items-start text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-brand-gold mt-1 mr-2"></i> Mock Tests & Analysis
+                        </li>
+                        <li class="flex items-start text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-brand-gold mt-1 mr-2"></i> Custom Notes on Theory
+                        </li>
+                    </ul>
+                    <a href="#contact" class="inline-block w-full text-center py-3 border border-brand-navy text-brand-navy font-bold text-xs uppercase tracking-wide hover:bg-brand-navy hover:text-white transition-colors">Enroll Now</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-hover bg-white p-8 border border-gray-100 shadow-lg rounded-sm relative group reveal delay-100">
+                    <div class="w-14 h-14 bg-brand-navy/5 text-brand-navy rounded-full flex items-center justify-center mb-6 text-2xl group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-brand-navy mb-2">Corporate Training</h3>
+                    <p class="text-gray-500 mb-6 text-sm leading-relaxed min-h-[60px]">
+                        Soft skills development for modern professionals. Bridging the communication gap in technical environments.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-brand-gold mt-1 mr-2"></i> Business Email Etiquette
+                        </li>
+                        <li class="flex items-start text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-brand-gold mt-1 mr-2"></i> Public Speaking Confidence
+                        </li>
+                        <li class="flex items-start text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-brand-gold mt-1 mr-2"></i> Cross-Cultural Comm.
+                        </li>
+                    </ul>
+                    <a href="#contact" class="inline-block w-full text-center py-3 border border-brand-navy text-brand-navy font-bold text-xs uppercase tracking-wide hover:bg-brand-navy hover:text-white transition-colors">Book Workshop</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-hover bg-white p-8 border border-gray-100 shadow-lg rounded-sm relative group reveal delay-200">
+                    <div class="w-14 h-14 bg-brand-navy/5 text-brand-navy rounded-full flex items-center justify-center mb-6 text-2xl group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl text-brand-navy mb-2">Editorial Services</h3>
+                    <p class="text-gray-500 mb-6 text-sm leading-relaxed min-h-[60px]">
+                        Professional editing and publication management for authors, researchers, and magazines.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-brand-gold mt-1 mr-2"></i> Manuscript Proofreading
+                        </li>
+                        <li class="flex items-start text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-brand-gold mt-1 mr-2"></i> Research Paper Formatting
+                        </li>
+                        <li class="flex items-start text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-brand-gold mt-1 mr-2"></i> Ghostwriting
+                        </li>
+                    </ul>
+                    <a href="#contact" class="inline-block w-full text-center py-3 border border-brand-navy text-brand-navy font-bold text-xs uppercase tracking-wide hover:bg-brand-navy hover:text-white transition-colors">Request Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-brand-navy relative overflow-hidden">
+        <!-- Decor -->
+        <div class="absolute -right-20 -top-20 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-bold uppercase tracking-widest text-xs">Social Proof</span>
+                <h2 class="font-serif text-4xl text-white mt-2">What They Say</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div class="bg-white/5 backdrop-blur-md p-8 rounded-sm border border-white/10 reveal">
+                    <div class="text-brand-gold text-2xl mb-4"><i class="fas fa-quote-left"></i></div>
+                    <p class="text-gray-300 italic mb-6 leading-relaxed">
+                        "Anupama's corporate training was a game-changer for our technical team. Her background in IBM meant she understood our specific communication challenges immediately."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-brand-teal rounded-full flex items-center justify-center text-white font-bold mr-3">R</div>
+                        <div>
+                            <h4 class="text-white font-bold text-sm">Rohit Verma</h4>
+                            <p class="text-gray-500 text-xs">HR Manager, TechSolutions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white/5 backdrop-blur-md p-8 rounded-sm border border-white/10 reveal delay-100">
+                    <div class="text-brand-gold text-2xl mb-4"><i class="fas fa-quote-left"></i></div>
+                    <p class="text-gray-300 italic mb-6 leading-relaxed">
+                        "I had failed NET twice before joining her batch. Her notes on Literary Theory are concise, data-rich, and exactly what is needed to crack the exam. Highly recommended!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-brand-gold rounded-full flex items-center justify-center text-brand-navy font-bold mr-3">S</div>
+                        <div>
+                            <h4 class="text-white font-bold text-sm">Sneha Gupta</h4>
+                            <p class="text-gray-500 text-xs">UGC-NET Aspirant</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio & Experience (Visual) -->
+    <section id="portfolio" class="py-24 bg-brand-cream">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="font-serif text-3xl text-brand-navy mb-6">Technical Proficiency</h2>
+                    <p class="text-gray-600 mb-8 text-sm">
+                        Combining literary flair with technical tools to deliver modern educational content.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Skill 1 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-bold text-brand-navy flex items-center text-sm"><i class="fab fa-microsoft w-6 text-brand-gold"></i> Microsoft Office Suite</span>
+                                <span class="text-brand-teal font-bold text-xs">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-navy to-brand-teal h-full rounded-full w-[95%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 2 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-bold text-brand-navy flex items-center text-sm"><i class="fas fa-chart-line w-6 text-brand-gold"></i> Statistical Analysis</span>
+                                <span class="text-brand-teal font-bold text-xs">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-navy to-brand-teal h-full rounded-full w-[90%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 3 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-bold text-brand-navy flex items-center text-sm"><i class="fas fa-video w-6 text-brand-gold"></i> Video Editing & Content</span>
+                                <span class="text-brand-teal font-bold text-xs">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-navy to-brand-teal h-full rounded-full w-[85%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="reveal delay-200">
+                    <h2 class="font-serif text-3xl text-brand-navy mb-6">Frequently Asked Questions</h2>
+                    <div class="space-y-4">
+                        <details class="group bg-white p-6 rounded-sm shadow-sm cursor-pointer open:ring-1 open:ring-brand-gold transition-all">
+                            <summary class="flex justify-between items-center font-bold text-brand-navy">
+                                Do you offer one-on-one coaching?
+                                <span class="transition group-open:rotate-180">
+                                    <i class="fas fa-chevron-down text-brand-gold"></i>
+                                </span>
+                            </summary>
+                            <p class="text-gray-600 mt-4 text-sm leading-relaxed">
+                                Yes, I offer personalized mentorship for UGC-NET aspirants who need specific attention on weak areas like Literary Criticism or Paper 1 Data Interpretation.
+                            </p>
+                        </details>
+
+                        <details class="group bg-white p-6 rounded-sm shadow-sm cursor-pointer open:ring-1 open:ring-brand-gold transition-all">
+                            <summary class="flex justify-between items-center font-bold text-brand-navy">
+                                How is your corporate training different?
+                                <span class="transition group-open:rotate-180">
+                                    <i class="fas fa-chevron-down text-brand-gold"></i>
+                                </span>
+                            </summary>
+                            <p class="text-gray-600 mt-4 text-sm leading-relaxed">
+                                Having worked as a Quality Analyst at IBM, I don't just teach theory. I simulate real workplace scenarios, email conflicts, and presentation pressures to ensure practical learning.
+                            </p>
+                        </details>
+
+                        <details class="group bg-white p-6 rounded-sm shadow-sm cursor-pointer open:ring-1 open:ring-brand-gold transition-all">
+                            <summary class="flex justify-between items-center font-bold text-brand-navy">
+                                Can you edit my research paper?
+                                <span class="transition group-open:rotate-180">
+                                    <i class="fas fa-chevron-down text-brand-gold"></i>
+                                </span>
+                            </summary>
+                            <p class="text-gray-600 mt-4 text-sm leading-relaxed">
+                                Absolutely. I provide comprehensive editorial services including structural editing, proofreading, and formatting according to MLA/APA guidelines.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-brand-navy text-white pt-24 pb-10 border-t border-white/10 relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 mb-16">
+                <!-- Call to Action -->
+                <div>
+                    <h2 class="font-serif text-4xl mb-6">Let's Collaborate.</h2>
+                    <p class="text-gray-400 mb-8 max-w-md leading-relaxed">
+                        Ready to elevate your communication skills or crack your next competitive exam? Reach out today for a consultation.
+                    </p>
+                    
+                    <div class="flex items-center space-x-4 mb-6 group cursor-pointer">
+                        <div class="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center text-brand-navy group-hover:scale-110 transition-transform">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <a href="mailto:chaudhary.anupama22@gmail.com" class="text-xl hover:text-brand-gold transition-colors font-serif">
+                            chaudhary.anupama22@gmail.com
+                        </a>
+                    </div>
+
+                    <div class="mt-10">
+                        <h4 class="uppercase text-xs tracking-widest text-gray-500 mb-4 font-bold">Connect on Social</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 border border-gray-600 rounded-full flex items-center justify-center hover:bg-brand-gold hover:border-brand-gold hover:text-brand-navy transition-all transform hover:-translate-y-1">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 border border-gray-600 rounded-full flex items-center justify-center hover:bg-red-600 hover:border-red-600 hover:text-white transition-all transform hover:-translate-y-1">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 border border-gray-600 rounded-full flex items-center justify-center hover:bg-blue-400 hover:border-blue-400 hover:text-white transition-all transform hover:-translate-y-1">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Contact Form -->
+                <div class="bg-white p-8 rounded-sm text-brand-navy shadow-2xl transform md:-translate-y-12 border-t-4 border-brand-gold">
+                    <h3 class="font-serif text-2xl mb-6">Send a Message</h3>
+                    <form onsubmit="event.preventDefault(); alert('Thank you! This is a demo form.');">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-2 uppercase text-gray-500">Name</label>
+                                <input type="text" class="w-full bg-gray-50 border border-gray-200 p-3 rounded-sm focus:ring-1 focus:ring-brand-gold focus:border-brand-gold outline-none transition-colors" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-2 uppercase text-gray-500">Phone</label>
+                                <input type="tel" class="w-full bg-gray-50 border border-gray-200 p-3 rounded-sm focus:ring-1 focus:ring-brand-gold focus:border-brand-gold outline-none transition-colors" placeholder="+91...">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-bold mb-2 uppercase text-gray-500">Email</label>
+                            <input type="email" class="w-full bg-gray-50 border border-gray-200 p-3 rounded-sm focus:ring-1 focus:ring-brand-gold focus:border-brand-gold outline-none transition-colors" placeholder="john@example.com">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-bold mb-2 uppercase text-gray-500">Interest</label>
+                            <select class="w-full bg-gray-50 border border-gray-200 p-3 rounded-sm focus:ring-1 focus:ring-brand-gold focus:border-brand-gold outline-none transition-colors">
+                                <option>Corporate Training</option>
+                                <option>UGC-NET Coaching</option>
+                                <option>Editorial Services</option>
+                                <option>Content Writing</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-xs font-bold mb-2 uppercase text-gray-500">Message</label>
+                            <textarea class="w-full bg-gray-50 border border-gray-200 p-3 rounded-sm focus:ring-1 focus:ring-brand-gold focus:border-brand-gold outline-none h-24 resize-none" placeholder="Tell me about your requirements..."></textarea>
+                        </div>
+                        <button class="w-full bg-brand-navy text-white font-bold py-4 uppercase hover:bg-brand-gold hover:text-brand-navy transition-colors tracking-widest text-sm shadow-lg">
+                            Send Enquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>&copy; 2026 Anupama Chaudhary. All Rights Reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger once on load
+
+        // Typing Effect
+        const words = ["Corporate Trainer.", "English Faculty.", "Content Strategist.", "Statistician."];
+        let i = 0;
+        let timer;
+
+        function typeWriter() {
+            const element = document.getElementById('typing-text');
+            const word = words[i];
+            let currentChar = 0;
+            
+            // Clear previous text
+            element.innerHTML = '';
+            
+            const type = setInterval(() => {
+                element.innerHTML += word.charAt(currentChar);
+                currentChar++;
+                
+                if (currentChar >= word.length) {
+                    clearInterval(type);
+                    setTimeout(erase, 2000); // Wait before erasing
+                }
+            }, 100);
+        }
+
+        function erase() {
+            const element = document.getElementById('typing-text');
+            let content = element.innerHTML;
+            
+            const erasing = setInterval(() => {
+                content = content.substring(0, content.length - 1);
+                element.innerHTML = content;
+                
+                if (content.length === 0) {
+                    clearInterval(erasing);
+                    i = (i + 1) % words.length;
+                    typeWriter();
+                }
+            }, 50);
+        }
+
+        // Start typing effect
+        document.addEventListener('DOMContentLoaded', typeWriter);
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        let hasAnimatedCounters = false;
+
+        function animateCounters() {
+            const statsSection = document.querySelector('#stats'); // Assuming your stats section has this ID or similar selector logic
+            // Simple check if stats section is in view
+            // For simplicity, we just run it once on load/scroll interaction when close
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000; // ms
+                const increment = target / (duration / 16); // 60fps
+                
+                let current = 0;
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+        
+        // Trigger counter animation once when the stats section is roughly in view
+        // Using a simple timeout for demo purposes, in production IntersectionObserver is better
+        setTimeout(animateCounters, 1500); 
+
+    </script>
+</body>
+</html>
